@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YudhzXML — Bot WhatsApp Development</title>
+<meta name="description" content="Portfolio YudhzXML, Bot WhatsApp Development.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"><span>View</span></div>
+
+<header class="nav">
+  <a href="#top" class="font-bold magnetic">YudhzXML</a>
+  <nav id="navLinks" class="pillbar">
+    <i class="pill"></i>
+    <a href="#work" class="magnetic">Work</a>
+    <a href="#about" class="magnetic">About</a>
+    <a href="#contact" class="magnetic">Contact</a>
+  </nav>
+</header>
+
+<main class="max-w-5xl mx-auto px-5">
+  <section id="top" class="hero">
+    <!-- Foto hero opsional: assets/hero.jpg -->
+    <div class="hero-photo"><img src="./assets/hero.jpg" alt="" onerror="this.remove()"></div>
+    <div class="hero-text">
+      <p class="status mono"><b></b>Available for work</p>
+      <h1>
+        <span class="line"><span>Bot WhatsApp yang</span></span>
+        <span class="line"><span>gercep, rapi, dan</span></span>
+        <span class="line"><span>enak dipakai.</span></span>
+      </h1>
+      <span class="line"><span class="muted block max-w-md">Gue YudhzXML, ngoding bot bareng spirit oldestdream: keep it simple, ship it, terus improve pelan-pelan.</span></span>
+      <a href="#work" class="btn magnetic mt-8">View work <i data-lucide="arrow-down-right"></i></a>
+    </div>
+    <div class="scroll mono muted">Scroll<i></i></div>
+  </section>
+
+  <section id="work" class="block-space reveal">
+    <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
+      <div><h2>Selected Work</h2><p class="muted">Beberapa project yang pernah gue oprek.</p></div>
+      <div id="filters" class="pillbar" role="group" aria-label="Filter">
+        <i class="pill"></i>
+        <button data-f="All" class="active">All</button>
+        <button data-f="Design">Design</button>
+        <button data-f="Dev">Dev</button>
+      </div>
+    </div>
+    <div id="grid" class="grid md:grid-cols-2 gap-5"></div>
+  </section>
+
+  <section id="about" class="block-space reveal grid md:grid-cols-5 gap-10">
+    <div class="md:col-span-3">
+      <h2>About</h2>
+      <p class="story">Awalnya cuma iseng bikin bot buat grup sendiri. Lama-lama nagih: tiap ada yang ribet, pengennya diotomasi aja.</p>
+      <p class="story muted">Sekarang fokus di bot WhatsApp berbasis Node.js, dari command handler sampai flow menu. Prinsipnya clean code, respons cepat, dan user nggak perlu mikir dua kali.</p>
+    </div>
+    <ul class="skills md:col-span-2">
+      <li>Node.js<span>Runtime</span></li>
+      <li>JavaScript<span>Language</span></li>
+      <li>WhatsApp Bot<span>Automation</span></li>
+      <li>REST API<span>Integration</span></li>
+      <li>Git &amp; GitHub<span>Workflow</span></li>
+      <li>Chat Flow &amp; UI<span>Design</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="block-space reveal text-center">
+    <h2>Contact</h2>
+    <p class="muted mb-8">Punya ide bot? Ngobrol aja dulu.</p>
+    <button id="copy" class="btn magnetic"><i data-lucide="copy"></i>Copy email</button>
+    <!-- TODO: ganti href "#" dengan link sosmed -->
+    <div class="socials">
+      <a href="#"><i data-lucide="code-2"></i>GitHub</a>
+      <a href="#"><i data-lucide="camera"></i>Instagram</a>
+      <a href="#"><i data-lucide="send"></i>Telegram</a>
+    </div>
+  </section>
+  <footer class="mono muted">© <span id="year"></span> YudhzXML</footer>
+</main>
+
+<div id="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle" data-lenis-prevent>
+    <button class="close" data-close aria-label="Close"><i data-lucide="x"></i></button>
+    <div id="mMedia" class="media"></div>
+    <p id="mMeta" class="mono muted mt-5"></p>
+    <h3 id="mTitle"></h3>
+    <p id="mDesc" class="muted mb-6"></p>
+    <a id="mLink" class="btn" target="_blank" rel="noopener">Live preview <i data-lucide="arrow-up-right"></i></a>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>
